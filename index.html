@@ -4,19 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Observatorio de Sostenibilidad Ambiental · Marbella</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f766e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/><path d='M2 21c0-3 1.85-5.36 5.08-6'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231044CD' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/><path d='M2 21c0-3 1.85-5.36 5.08-6'/></svg>">
 <style>
 :root{
-  --bg:#f4f6f8; --panel:#ffffff; --ink:#0f172a; --muted:#64748b; --line:#e5e9ef;
-  --accent:#0f766e; --accent2:#16a34a; --good:#16a34a; --bad:#dc2626; --warn:#d97706;
-  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
-  --z-mun:#0f766e; --z-d1:#2563eb; --z-d2:#d97706; --z-d3:#7c3aed; --z-d4:#db2777;
-  --radius:14px;
-  --font-head:"Montserrat",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --font-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --bg:#f4f6fa; --panel:#ffffff; --ink:#222222; --muted:#5c6370; --line:#e1e5ee;
+  --accent:#1044CD; --accent2:#0E8A6C; --good:#0E8A6C; --bad:#c0392b; --warn:#d97706;
+  --shadow:0 3px 16px rgb(16 68 205 / 5%);
+  --z-mun:#1044CD; --z-d1:#1ADEB1; --z-d2:#d97706; --z-d3:#7c3aed; --z-d4:#db2777;
+  --radius:15px; --sidebar:236px;
+  --font-head:Calibri,Carlito,"Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-body:Calibri,Carlito,"Segoe UI",system-ui,-apple-system,sans-serif;
 }
 :root[data-theme="dark"]{
   --bg:#0b1220; --panel:#121a2b; --ink:#e8eef7; --muted:#93a2ba; --line:#22304a;
@@ -154,33 +151,111 @@ footer b{color:var(--ink)}
   .beachgrid{grid-template-columns:1fr}
 }
 .c-src{font-size:11.5px;color:var(--muted);margin:10px 0 0;line-height:1.4}.c-src a{color:inherit;text-decoration:underline}
+
+/* ══ DISEÑO AMMA (15-12-2026) · barra lateral con pestañas, como el Observatorio Turístico ══ */
+:root[data-theme="dark"]{--accent:#6f9bff;--z-mun:#6f9bff}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar);z-index:60;background:linear-gradient(165deg,#0B2F91,#1044CD);color:#fff;display:flex;flex-direction:column;padding:26px 14px 18px;overflow-y:auto}
+.brand-logo{display:block;background:#fff;border-radius:12px;padding:10px 14px 8px;margin:0 2px 18px;box-shadow:inset 0 -3px 0 #1ADEB1}
+.brand-logo img{display:block;width:100%;max-width:168px;height:auto;margin:0 auto}
+.sbrand{padding:0 8px}
+.sbrand-title{font-weight:700;font-size:1.28rem;line-height:1.15}
+.sbrand-sub{font-size:.8rem;color:#cfdaf8;margin-top:3px}
+.sbrand-cap{color:#a9bcf0;font-size:.63rem;margin:14px 6px 20px;font-weight:700;letter-spacing:.085em}
+.tabs{display:flex;flex-direction:column;gap:3px}
+.nav-group{color:#a9bcf0;margin:14px 11px 4px;font-size:.67rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+.nav-group:first-child{margin-top:0}
+.tabs button{display:flex;gap:11px;align-items:center;text-align:left;width:100%;border:0;border-radius:9px;background:transparent;color:#e6ecfb;padding:10px 12px;font-size:.92rem;font-weight:500;font-family:var(--font-body);position:relative;cursor:pointer}
+.tabs button:hover:not(.active){background:rgba(255,255,255,.10);color:#fff}
+.tabs button.active{background:rgba(255,255,255,.17);color:#fff;font-weight:650}
+.tabs button.active::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:4px;background:#1ADEB1;border-radius:0 4px 4px 0}
+.nav-icon{width:19px;height:19px;display:inline-flex;flex:none;color:#c9d6f7}
+.nav-icon svg{width:100%;height:100%}
+.tabs button.active .nav-icon{color:#1ADEB1}
+.side-footer{border-top:1px solid rgba(255,255,255,.22);padding:16px 10px 0;margin-top:auto;font-size:.78rem;color:#cfdaf8}
+.side-status{color:#fff;display:flex;gap:9px;align-items:center;font-size:.84rem;font-weight:650}
+.side-status span{height:9px;width:9px;border-radius:50%;background:#1ADEB1}
+.side-src{margin-top:7px;line-height:1.35}
+.side-footer p{margin:8px 0 0;font-size:.73rem}
+.work-area{margin-left:var(--sidebar);min-width:0}
+header.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;min-height:62px;padding:12px 26px;background:color-mix(in srgb,var(--panel) 97%,transparent);border-bottom:3px solid #1ADEB1;backdrop-filter:none}
+.topbar-left{display:flex;gap:14px;align-items:center;white-space:nowrap;font-size:.95rem;font-weight:600;color:var(--muted)}
+.topbar-eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.1em;color:#1044CD}
+.topbar-separator{width:1px;height:19px;background:var(--line)}
+main.wrap{max-width:1400px;padding:22px 28px 10px}
+.view{display:none}.view.on{display:block}
+section{padding:0 0 26px}
+.sec-title{border-left:5px solid #1ADEB1;padding-left:12px}
+.sec-title h2{font-size:1.35rem}
+.kpi{border-top:3px solid #1044CD}
+footer{margin-left:var(--sidebar)}
+footer .wrap{max-width:1400px;padding:0 28px}
+@media(max-width:960px){
+  .sidebar{position:sticky;top:0;bottom:auto;width:auto;flex-direction:row;align-items:center;gap:12px;padding:8px 10px;overflow:visible}
+  .brand-logo{padding:4px 8px;margin:0;border-radius:8px;box-shadow:none;flex:none}
+  .brand-logo img{max-width:78px}
+  .sbrand,.sbrand-cap,.side-footer,.nav-group{display:none}
+  .tabs{flex-direction:row;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;gap:2px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{width:auto;flex:none;padding:8px 10px;font-size:.82rem;gap:7px}
+  .tabs button.active::before{left:10px;right:10px;top:auto;bottom:2px;width:auto;height:3px;border-radius:3px}
+  .nav-icon{width:16px;height:16px}
+  .work-area,footer{margin-left:0}
+  html,body{overflow-x:clip}
+  header.topbar{padding:10px 14px}
+  .topbar-left{display:none}
+  main.wrap{padding:14px 12px 10px}
+  .sec-title{flex-direction:column;gap:2px}
+  .sec-title h2{font-size:1.15rem}
+  .head-right{gap:6px}
+}
+@media print{.sidebar,header.topbar{display:none}.work-area,footer{margin-left:0}.view{display:block}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap head">
-    <div class="brand">
-      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg></div>
-      <div>
-        <h1>Observatorio de Sostenibilidad Ambiental · Marbella</h1>
-        <p>Calidad ambiental del destino turístico · Teledetección Dinapsis · Agenda Urbana 2030</p>
-      </div>
-    </div>
-    <div class="head-right">
+<aside class="sidebar" aria-label="Navegación del observatorio">
+  <div class="brand-logo"><img src="assets/logo-amma.jpg" alt="AMMA Consulting" width="261" height="97"></div>
+  <div class="sbrand"><div class="sbrand-title">Marbella</div><div class="sbrand-sub">Observatorio de Sostenibilidad Ambiental</div></div>
+  <div class="sbrand-cap">AGENDA URBANA 2030 · DTI</div>
+  <nav class="tabs" id="tabs" aria-label="Secciones">
+    <div class="nav-group">Teledetección</div>
+    <button data-view="panorama"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Panorama</span></button>
+    <button data-view="indicadores"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span>Indicadores</span></button>
+    <button data-view="costa"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M2 20c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><circle cx="17" cy="7" r="3"/></svg></span><span>Costa y playas</span></button>
+    <div class="nav-group">Clima y agua</div>
+    <button data-view="aire"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg></span><span>Calidad del aire</span></button>
+    <button data-view="lluvia"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16a4 4 0 0 1-.9-7.9A6 6 0 0 1 17.6 8 4.5 4.5 0 0 1 18 17H7z"/><path d="M8 20l1-2M12 21l1-2M16 20l1-2"/></svg></span><span>Pluviometría</span></button>
+    <button data-view="embalse"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span><span>Embalse</span></button>
+  </nav>
+  <div class="side-footer">
+    <div class="side-status"><span></span> Datos ambientales</div>
+    <div class="side-src">Dinapsis / Hidralia · REDIAM · CAMS · ERA5 (Open-Meteo)</div>
+    <p>Elaboración: AMMA Consulting</p>
+  </div>
+</aside>
+<div class="work-area">
+<header class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-eyebrow">MARBELLA DTI</span>
+    <span class="topbar-separator"></span>
+    <span id="breadcrumb">Panorama</span>
+  </div>
+  <div class="head-right">
       <span class="chip">Periodo <b id="chPer">—</b></span>
       <span class="chip"><b id="chN">—</b> registros · <b>16</b> indicadores</span>
       <button class="tbtn" id="themeBtn" title="Cambiar tema" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
-    </div>
   </div>
 </header>
 
 <main class="wrap">
 
+  <div class="view" data-v="panorama">
   <section id="kpisec">
     <div class="sec-title"><h2>Panorama del municipio</h2><span>último dato disponible · variación interanual</span></div>
     <div class="kpis" id="kpis"></div>
   </section>
+</div>
 
+  <div class="view" data-v="indicadores">
   <section id="expsec">
     <div class="sec-title"><h2>Explorador de indicadores</h2><span>selecciona un indicador · compara municipio y distritos</span></div>
     <div class="explorer">
@@ -200,7 +275,9 @@ footer b{color:var(--ink)}
       </div>
     </div>
   </section>
+</div>
 
+  <div class="view" data-v="aire">
   <section id="airsec">
     <div class="sec-title"><h2>Calidad del aire</h2><span>concentración ambiental en tiempo real · modelo europeo CAMS (Open-Meteo)</span></div>
     <p class="bnote" id="airNote">Cargando datos de calidad del aire…</p>
@@ -215,7 +292,9 @@ footer b{color:var(--ink)}
       <p class="c-src">Fuente: <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">modelo europeo CAMS vía Open-Meteo (Air Quality API)</a>.</p>
     </div>
   </section>
+</div>
 
+  <div class="view" data-v="lluvia">
   <section id="rainsec">
     <div class="sec-title"><h2>Pluviometría</h2><span>precipitación histórica · reanálisis ERA5 (Open-Meteo)</span></div>
     <div class="chartcard">
@@ -237,7 +316,9 @@ footer b{color:var(--ink)}
       <p class="c-src">Fuente: <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener">reanálisis ERA5 vía Open-Meteo</a>.</p>
     </div>
   </section>
+</div>
 
+  <div class="view" data-v="embalse">
   <section id="embsec">
     <div class="sec-title"><h2>Embalse de La Concepción</h2><span>reserva de agua del abastecimiento · volumen diario desde 2021, al día</span></div>
     <div class="chartcard">
@@ -252,7 +333,9 @@ footer b{color:var(--ink)}
       <p class="c-src">Fuente: <a href="https://portalrediam.cica.es/embalses/" target="_blank" rel="noopener">REDIAM · Junta de Andalucía</a>, al día a través del <a href="https://josehino.github.io/observatorio-hidrico-concepcion/" target="_blank" rel="noopener">Observatorio hídrico de La Concepción</a>.</p>
     </div>
   </section>
+</div>
 
+  <div class="view" data-v="costa">
   <section id="mapsec">
     <div class="sec-title"><h2>Mapa de la costa · evolución de la orilla</h2><span>mueve la fecha y observa el avance o retroceso de cada playa</span></div>
     <p class="bnote">La <b>línea de orilla</b> se dibuja sobre la costa real de Marbella (OpenStreetMap) y se <b>desplaza</b> ese mes según la serie de teledetección: hacia el <b style="color:var(--good)">mar en verde donde la playa avanza/acumula arena</b> y hacia <b style="color:var(--bad)">tierra en rojo donde retrocede/se erosiona</b>. La línea discontinua es la costa de referencia. El desplazamiento va <b>exagerado</b> para que sea visible (los cambios reales son de pocos metros); los valores exactos, al pasar el cursor. Datos reales del panel.</p>
@@ -289,8 +372,10 @@ footer b{color:var(--ink)}
       <p class="c-src">Fuente: indicadores de teledetección Dinapsis / Hidralia (Agenda Urbana 2030 · Ayuntamiento de Marbella, DTI); datos internos sin enlace público.</p>
     </div>
   </section>
+</div>
 
 </main>
+</div>
 
 <footer>
   <div class="wrap">
@@ -304,5 +389,24 @@ footer b{color:var(--ink)}
 
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script>
+/* Pestañas de la barra lateral (#panorama, #indicadores…) */
+(function(){
+  const btns=[...document.querySelectorAll('#tabs button')], views=[...document.querySelectorAll('.view')];
+  function go(v,push){
+    if(!btns.some(b=>b.dataset.view===v)) v='panorama';
+    btns.forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+    views.forEach(x=>x.classList.toggle('on',x.dataset.v===v));
+    const b=btns.find(b=>b.dataset.view===v);
+    document.getElementById('breadcrumb').textContent=b.textContent.trim();
+    if(push) history.replaceState(null,'','#'+v);
+    b.scrollIntoView({block:'nearest',inline:'center'});
+    window.scrollTo(0,0);
+  }
+  btns.forEach(b=>b.addEventListener('click',()=>go(b.dataset.view,true)));
+  addEventListener('hashchange',()=>go(location.hash.slice(1)));
+  go(location.hash.slice(1));
+})();
+</script>
 </body>
 </html>
