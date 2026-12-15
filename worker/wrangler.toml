@@ -1,0 +1,9 @@
+# Worker que recibe los datos de Dinapsis subidos desde la pestaña «Actualizar datos»
+# y los publica en los dos repos (JoseHino y AMMAConsulting).
+# Secretos (NO van aquí): CLAVE, GH_JOSEHINO, GH_AMMA  →  npx wrangler secret put NOMBRE
+name = "observatorio-ambiental-datos"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+[observability]
+enabled = true

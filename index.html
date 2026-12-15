@@ -208,6 +208,29 @@ footer .wrap{max-width:1400px;padding:0 28px}
   .sec-title h2{font-size:1.15rem}
   .head-right{gap:6px}
 }
+.up-pasos{margin:0 0 16px;padding-left:20px;font-size:.95rem;line-height:1.55;color:var(--ink)}
+.up-pasos li{margin-bottom:6px}
+.up-zona{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px dashed #b8c7ef;border-radius:14px;padding:30px 16px;cursor:pointer;background:color-mix(in srgb,#1044CD 4%,var(--panel));text-align:center;transition:all .12s}
+.up-zona:hover,.up-zona.drag{border-color:#1ADEB1;background:color-mix(in srgb,#1ADEB1 10%,var(--panel))}
+.up-zona svg{width:34px;height:34px;color:var(--accent)}
+.up-zona b{font-size:1.05rem}.up-zona span{font-size:.85rem;color:var(--muted)}
+.up-cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 10px}
+.up-cifras div{border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.up-cifras span{display:block;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.up-cifras b{font-size:1.02rem;word-break:break-word}
+.up-avisos{margin:6px 0 10px;padding-left:20px;font-size:.88rem;color:#8a5a00}
+.up-h{font-size:1rem;margin:14px 0 6px}
+.up-tabla{overflow-x:auto}
+.up-tabla table{border-collapse:collapse;width:100%;font-size:.88rem}
+.up-tabla th{background:#1044CD;color:#fff;text-align:left;padding:7px 10px;font-weight:650}
+.up-tabla td{padding:6px 10px;border-bottom:1px solid var(--line)}
+.up-ok{color:var(--good);font-weight:700}.up-warn{color:#b26a00;font-weight:700}.up-bad{color:var(--bad);font-weight:700}
+.up-err{color:var(--bad);font-weight:650;margin:14px 0 0}
+.up-check{display:flex;gap:8px;align-items:flex-start;margin:14px 0 0;font-size:.88rem;color:var(--bad)}
+.up-pub{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
+.up-pub input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font:inherit;background:var(--panel);color:var(--ink)}
+.up-main{background:#1044CD;color:#fff;border-color:#1044CD}.up-main:hover{color:#fff;background:#0B2F91}
+.up-main:disabled{opacity:.5;cursor:wait}
 @media print{.sidebar,header.topbar{display:none}.work-area,footer{margin-left:0}.view{display:block}}
 </style>
 </head>
@@ -225,6 +248,8 @@ footer .wrap{max-width:1400px;padding:0 28px}
     <button data-view="aire"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg></span><span>Calidad del aire</span></button>
     <button data-view="lluvia"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16a4 4 0 0 1-.9-7.9A6 6 0 0 1 17.6 8 4.5 4.5 0 0 1 18 17H7z"/><path d="M8 20l1-2M12 21l1-2M16 20l1-2"/></svg></span><span>Pluviometría</span></button>
     <button data-view="embalse"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span><span>Embalse</span></button>
+    <div class="nav-group">Datos</div>
+    <button data-view="subir"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M4 21h16"/></svg></span><span>Actualizar datos</span></button>
   </nav>
   <div class="side-footer">
     <div class="side-status"><span></span> Datos ambientales</div>
@@ -374,6 +399,25 @@ footer .wrap{max-width:1400px;padding:0 28px}
   </section>
 </div>
 
+<div class="view" data-v="subir">
+  <section id="upsec">
+    <div class="sec-title"><h2>Actualizar datos de Dinapsis</h2><span>sube el CSV y el observatorio se actualiza solo</span></div>
+    <div class="chartcard">
+      <ol class="up-pasos">
+        <li>Descarga de Dinapsis el fichero de indicadores de Marbella en <b>CSV</b> (columnas <i>Fecha; Indicador; NombreZona; Valor; Unidad</i>), el mismo que se baja siempre, con <b>todo el histórico</b>.</li>
+        <li>Arrástralo aquí o pulsa para elegirlo. Se revisa en tu navegador: verás qué meses entran, qué corrige Dinapsis y qué indicadores quedan pendientes. Todavía no se publica nada.</li>
+        <li>Si todo cuadra, escribe la clave y pulsa <b>Publicar</b>. En 1-2 minutos lo verá todo el mundo, en las dos direcciones del observatorio.</li>
+      </ol>
+      <label class="up-zona" id="upZona">
+        <input type="file" id="upFile" accept=".csv,text/csv" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M4 21h16"/></svg>
+        <b>Arrastra aquí el CSV de Dinapsis</b><span>o pulsa para elegirlo</span>
+      </label>
+      <div id="upRes"></div>
+      <p class="c-src">Cada fichero publicado se guarda tal cual en la carpeta <i>data/dinapsis</i> del repositorio, con la fecha de subida, por si hubiera que volver atrás.</p>
+    </div>
+  </section>
+</div>
 </main>
 </div>
 
@@ -389,6 +433,7 @@ footer .wrap{max-width:1400px;padding:0 28px}
 
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="subir.js"></script>
 <script>
 /* Pestañas de la barra lateral (#panorama, #indicadores…) */
 (function(){
