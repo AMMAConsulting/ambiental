@@ -9,7 +9,7 @@ Panel web de indicadores ambientales del municipio de Marbella para el marco de 
 - **Explorador de 16 indicadores** agrupados en 4 categorías (Verde urbano · Depuración de aire · Clima urbano · Territorio), con comparación Municipio + 4 Distritos.
 - **Costa · Línea de playa:** evolución de la posición de la orilla en 27 playas (avance/retroceso, m).
 
-Periodo: **enero 2021 – abril 2026** · 5.536 registros mensuales.
+Periodo: **enero 2021 – octubre 2026** · 6.079 registros mensuales (descarga Dinapsis del 15-12-2026).
 
 ## Técnico
 - HTML único + `data.js`, gráficas en **SVG propio** (sin librerías externas) → funciona offline y en GitHub Pages.
