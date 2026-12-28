@@ -1,10 +1,10 @@
 // Recibe {clave, obs, csv} desde la web y actualiza data.js (línea «const OBS = …»)
 // y guarda el CSV original en data/dinapsis/ en los dos repos publicados.
 const DESTINOS = [
-  { owner: "JoseHino", repo: "observatorio-ambiental-marbella", branch: "master", token: "GH_JOSEHINO" },
+  { owner: "AMMAConsulting", repo: "observatorio-ambiental-marbella", branch: "master", token: "GH_AMMA" },
   { owner: "AMMAConsulting", repo: "ambiental", branch: "main", token: "GH_AMMA" },
 ];
-const ORIGENES = ["https://josehino.github.io", "https://ammaconsulting.github.io", "http://127.0.0.1:8768"];
+const ORIGENES = ["https://ammaconsulting.github.io", "https://josehino.github.io", "http://127.0.0.1:8768"];
 const CODIGOS = ["co2","albedo","calveg","compac","lumin","humveg","playa","no2","pm25","cobveg","isla","so2","sellado","alttemp","verdehab","tempsup"];
 
 function cors(req) {
